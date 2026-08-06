@@ -3,10 +3,7 @@ from .db_conn import get_session
 from .models import Book, Author
 
 
-def get_all_books_summary(): # book name, author name, status
-    # name: string
-    # author: string
-    # status: string
+def get_all_books_summary(): # book name, author name and id, status
     session = get_session()
     try:
         books = session.query(Book).options(joinedload(Book.author_rel)).all()
@@ -15,7 +12,9 @@ def get_all_books_summary(): # book name, author name, status
                 "id": b.id,
                 "name": b.name,
                 "author": f"{b.author_rel.first_name} {b.author_rel.last_name}" if b.author_rel else None,
+                "author_id": b.author_rel.id if b.author_rel else None,
                 "status": b.status,
+                "image": b.image
             }
             for b in books
         ]
@@ -23,18 +22,18 @@ def get_all_books_summary(): # book name, author name, status
         session.close()
 
 
-def get_books_summary_by_status(status: str): # book name, author name, status, filter by status
-    # name: string
-    # author: string
-    # status: string
+def get_books_summary_by_status(status: str): # book name, author name and id, image, status, filter by status
     session = get_session()
     try:
         books = (session.query(Book).options(joinedload(Book.author_rel)).filter(Book.status == status).all())
         return [
               {
+                "id": b.id,
                 "name": b.name,
                 "author": f"{b.author_rel.first_name} {b.author_rel.last_name}" if b.author_rel else None,
+                "author_id": b.author_rel.id if b.author_rel else None,
                 "status": b.status,
+                "image": b.image
               }
             for b in books
         ]
@@ -42,10 +41,7 @@ def get_books_summary_by_status(status: str): # book name, author name, status, 
         session.close()
 
 
-def get_book_info(id: int): # book name, author name, image, status, rating
-    # name: string
-    # author: string
-    # status: string
+def get_book_info(id: int): # book name, author name, image, status
     session = get_session()
     try:
         book = session.query(Book).options(joinedload(Book.author_rel)).filter(Book.id == id).first()
@@ -55,8 +51,7 @@ def get_book_info(id: int): # book name, author name, image, status, rating
                 "name": book.name,
                 "author": f"{book.author_rel.first_name} {book.author_rel.last_name}" if book.author_rel else None,
                 "image": book.image,
-                "status": book.status,
-                "rating": book.rating,
+                "status": book.status
             }
         ]
     finally:
@@ -137,42 +132,6 @@ def add_author(first_name: str, last_name: str): # add author
         raise
     finally: session.close()
 
-
-def delete_author(author_id: int): # delete author
-    session = get_session()
-    try:
-        author = session.query(Author).filter(Author.id == author_id).first()
-        if not author:
-            return False
-
-        session.delete(author)
-        session.commit()
-        return True
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
-
-
-def update_author(author_id: int, changes: dict): # update based on changes
-    session = get_session()
-    try:
-        author = session.query(Author).filter(Author.id == author_id).first()
-        if not author:
-            return None
-
-        for field, value in changes.items():
-            setattr(author, field, value)
-
-        session.commit()
-        session.refresh(author)
-        return author
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
 
 def get_all_authors():
     session = get_session()

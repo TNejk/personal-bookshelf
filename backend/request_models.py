@@ -37,15 +37,15 @@ class BookDelete(BaseModel):
 
 
 class AuthorCreate(BaseModel):
-    first_name: Optional[str]
-    last_name: Optional[str]
+    first_name: str
+    last_name: str
 
 
-class AuthorUpdate(BaseModel):
-    id: int
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
+# class AuthorUpdate(BaseModel):
+#     id: int
+#     first_name: Optional[str] = None
+#     last_name: Optional[str] = None
 
 
-class AuthorDelete(BaseModel):
-    id: int
+# class AuthorDelete(BaseModel):
+#     id: int

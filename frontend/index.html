@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,11 +24,8 @@
     <aside class="sidebar" id="sidebar">
 
       <!-- FILTERS PANEL (default view) -->
-      <div class="panel" id="panel-filters" data-panel="filters">
-        <button class="btn btn-primary btn-block" id="addBookBtn">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
-          Add a book
-        </button>
+      <div class="panel" id="panel-filters">
+        <button class="btn btn-primary btn-block" id="addBookBtn">Add a book</button>
 
         <div class="panel-section">
           <h2 class="panel-title">Filters</h2>
@@ -36,35 +33,56 @@
           <div class="filter-group">
             <span class="filter-label">Status</span>
             <div class="chip-group" id="statusFilters">
-              <button class="chip is-active" type="button" data-status="all">All</button>
-              <button class="chip" type="button" data-status="to-read">To read</button>
-              <button class="chip" type="button" data-status="reading">Reading</button>
-              <button class="chip" type="button" data-status="finished">Finished</button>
-              <button class="chip" type="button" data-status="dnf">Dropped</button>
+              <button class="chip is-active" type="button" id="filterAll">All</button>
+              <button class="chip" type="button" id="filterToRead">To read</button>
+              <button class="chip" type="button" id="filterReading">Reading</button>
+              <button class="chip" type="button" id="filterFinished">Finished</button>
+              <button class="chip" type="button" id="filterDropped">Dropped</button>
             </div>
           </div>
-
         </div>
       </div>
 
       <!-- BOOK DETAIL PANEL (shown when a card is clicked) -->
-      <div class="panel" id="panel-detail" data-panel="detail" hidden>
-        <button class="btn-back" id="backFromDetail" type="button">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg>
-          Go back
-        </button>
+      <div class="panel" id="panel-detail" hidden>
+        <button class="btn-back" id="backFromDetail" type="button">&larr; Go back</button>
 
-        <div class="detail-cover" id="detailCover"><span id="detailInitial"></span></div>
-        <h2 class="detail-title" id="detailTitle"></h2>
-        <p class="detail-author" id="detailAuthor"></p>
+        <div class="detail-cover" id="detailCover"></div>
+
+        <label class="field">
+          <span class="filter-label">Title</span>
+          <input type="text" class="detail-title" id="detailTitle">
+        </label>
+
+        <label for="detailAuthorSelect" class="detail-author">Author</label>
+        <select id="detailAuthorSelect"></select>
+
+        <div id="detailAuthorNew" hidden>
+          <br>
+          <label class="field">
+            <span class="filter-label">First Name</span>
+            <input type="text" id="detailAuthorFirstName" placeholder="First name">
+          </label>
+
+          <label class="field">
+            <span class="filter-label">Last name</span>
+            <input type="text" id="detailAuthorLastName" placeholder="Last name">
+          </label>
+        </div>
+        <br><br>
+        <label class="field">
+          <span class="filter-label">Image link</span>
+          <input type="text" class="detail-image" id="detailImage">
+        </label>
+
 
         <div class="detail-section">
           <span class="filter-label">Status</span>
           <div class="segmented" id="statusSegmented">
-            <button type="button" data-status="to-read">To read</button>
-            <button type="button" data-status="reading">Reading</button>
-            <button type="button" data-status="finished">Finished</button>
-            <button type="button" data-status="dnf">Dropped</button>
+            <button type="button" id="setToRead">To read</button>
+            <button type="button" id="setReading">Reading</button>
+            <button type="button" id="setFinished">Finished</button>
+            <button type="button" id="setDropped">Dropped</button>
           </div>
         </div>
 
@@ -75,32 +93,45 @@
       </div>
 
       <!-- ADD BOOK PANEL -->
-      <div class="panel" id="panel-add" data-panel="add" hidden>
-        <button class="btn-back" id="backFromAdd" type="button">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg>
-          Back to filters
-        </button>
+      <div class="panel" id="panel-add" hidden>
+        <button class="btn-back" id="backFromAdd" type="button">&larr; Back to filters</button>
 
         <h2 class="panel-title">Add a book</h2>
 
         <form id="addForm">
           <label class="field">
-            <span class="filter-label">Title</span>
-            <input type="text" id="newTitle" required placeholder="Book title">
+            <span class="filter-label">Name</span>
+            <input type="text" id="newName" required placeholder="Book name">
           </label>
 
           <label class="field">
             <span class="filter-label">Author</span>
-            <input type="text" id="newAuthor" required placeholder="Author name">
+            <select id="newAuthorSelect"></select>
+          </label>
+
+          <div id="newAuthorNew" class="field" hidden>
+            <label class="field">
+              <span class="filter-label">First name</span>
+              <input type="text" id="newAuthorFirstName" placeholder="First name">
+            </label>
+            <label class="field">
+              <span class="filter-label">Last name</span>
+              <input type="text" id="newAuthorLastName" placeholder="Last name">
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="filter-label">Image link</span>
+            <input type="text" id="newImage" placeholder="https://example.com/cover.jpg">
           </label>
 
           <label class="field">
             <span class="filter-label">Status</span>
             <select id="newStatus">
-              <option value="to-read">To read</option>
+              <option value="to_read">To read</option>
               <option value="reading">Reading</option>
               <option value="finished">Finished</option>
-              <option value="dnf">Didn't finish</option>
+              <option value="dropped">Dropped</option>
             </select>
           </label>
 
@@ -114,26 +145,15 @@
     </aside>
 
     <main class="main">
-      <div class="grid" id="bookGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>No books match your search. Try a different title, author, or filter.</p>
+      <h2 id="noBooksMessage" class="no-books-message" hidden>
+            No books match the current criteria.
+      </h2>
+      <div class="grid" id="bookGrid">
+      </div>
     </main>
 
   </div>
 </div>
-
-<template id="cardTemplate">
-  <article class="card" tabindex="0" role="button">
-    <div class="card-cover">
-      <span class="bookmark" aria-hidden="true"></span>
-      <span class="card-initial" aria-hidden="true"></span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title"></h3>
-      <p class="card-author"></p>
-      <span class="status-badge"><span class="status-dot"></span><span class="status-text"></span></span>
-    </div>
-  </article>
-</template>
 
 <script src="app.js"></script>
 </body>

@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 
 from request_models import *
@@ -7,28 +8,19 @@ from database import queries
 
 app = FastAPI()
 
-@app.get('/')
-async def index():
-    return RedirectResponse(url="/v1/")
-
-@app.get("/v1/")
-def welcome():
-    return {'message': "Welcome!", "routes": ["/v1/get_books", "/v1/get_books/<id of a book>", "/v1/edit_book", "/v1/add_book", "/v1/delete_book"]}
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/v1/get_books")
 def get_books(status: Optional[str] = None): # get all book in a simple json (status filter optional)
     if status:
         return queries.get_books_summary_by_status(status)
     return queries.get_all_books_summary()
-
-
-@app.get("/v1/get_books/{id}")
-def get_book(id: int): # all book info with its author
-    book = queries.get_book_info(id)
-    if not book:
-        raise HTTPException(status_code=404, detail="Book not found")
-    return book
 
 
 @app.post("/v1/edit_book")
@@ -74,26 +66,6 @@ def add_author(payload: AuthorCreate): # adds an author and returns success mess
 
     return {'success': author}
 
-
-@app.post("/v1/edit_author")
-def edit_author(payload: AuthorUpdate): # edits author changes and return success message
-    changes = payload.dict(exclude={"id"}, exclude_unset=True)
-    if not changes:
-        raise HTTPException(status_code=400, detail="No fields provided to update")
-
-    author = queries.update_author(payload.id, changes)
-    if not author:
-        raise HTTPException(status_code=404, detail="Author not found")
-
-    return {'success': True}
-
-
-@app.delete("/v1/delete_author")
-def delete_book(payload: AuthorDelete): # delets book and returns success message
-    deleted = queries.delete_author(payload.id)
-    if not deleted:
-        raise HTTPException(status_code=404, detail="Author not found")
-    return {"success": True, "id": payload.id}
 
 @app.get("/v1/get_authors")
 def get_authors(): # get all authors
