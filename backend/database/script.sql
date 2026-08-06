@@ -13,7 +13,6 @@ CREATE TABLE IF NOT EXISTS books (
   image TEXT,
   status TEXT NOT NULL DEFAULT 'to_read'
     CHECK (status IN ('dropped', 'finished', 'reading', 'to_read')),
-  rating INTEGER NOT NULL DEFAULT 0,
   FOREIGN KEY (author) REFERENCES authors (id)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION

@@ -21,7 +21,6 @@ class Book(Base):
     author = Column(Integer, ForeignKey("authors.id"), nullable=True)
     image = Column(String)
     status = Column(String, nullable=False, default="to_read")
-    rating = Column(Integer, nullable=False, default=0) # not used
 
     __table_args__ = (
         CheckConstraint(
