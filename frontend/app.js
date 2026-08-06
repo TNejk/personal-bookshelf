@@ -104,8 +104,6 @@ function loadAuthors() {
     });
 }
 
-// fills a <select> with one <option> per known author (value = author id),
-// plus a "+ Add new author" option at the end with the sentinel "__new__"
 function fillAuthorSelect(select) {
   const previousValue = select.value;
   select.innerHTML = "";
@@ -126,10 +124,6 @@ function fillAuthorSelect(select) {
     select.value = previousValue;
   }
 }
-
-// Creates a new author, then refetches the author list to find its id
-// (add_author's response shape isn't confirmed, so we look the author up
-// by name afterwards instead of trusting a particular response field),
 
 function addAuthorThenContinue(firstName, lastName, onDone) {
   fetch(AUTHOR_ADD_URL, {
@@ -304,7 +298,7 @@ setReading.addEventListener("click", () => setBookStatus("reading"));
 setFinished.addEventListener("click", () => setBookStatus("finished"));
 setDropped.addEventListener("click", () => setBookStatus("dropped"));
 
-// ---------- Author picker: show/hide the "new author" mini-form ----------
+// ---------- Author picker ----------
 
 newAuthorSelect.addEventListener("change", () => {
   newAuthorNew.hidden = newAuthorSelect.value !== "__new__";
