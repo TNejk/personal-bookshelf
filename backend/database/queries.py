@@ -102,8 +102,7 @@ def add_book(name: str, author_id: int = None, image: str = None, status: str = 
             name=name,
             author=author_id,
             image=image,
-            status=status,
-            rating=rating,
+            status=status
         )
         session.add(book)
         session.commit()
